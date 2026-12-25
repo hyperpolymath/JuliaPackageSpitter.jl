@@ -58,11 +58,13 @@ function generate_package(spec::PackageSpec, target_dir::String)
     # 2. Generate Project.toml
     uuid = string(uuid4())
     project_tpl = read(joinpath(tpl_dir, "Project.toml.in"), String)
+    # A TOML array body: quoted, escaped and comma-separated author names
+    authors = join(("\"$(escape_string(a))\"" for a in spec.authors), ", ")
 
     open(joinpath(target_dir, "Project.toml"), "w") do io
         print(
             io,
-            render(project_tpl, name = spec.name, uuid = uuid, authors = spec.authors),
+            render(project_tpl, name = spec.name, uuid = uuid, authors = authors),
         )
     end
 
