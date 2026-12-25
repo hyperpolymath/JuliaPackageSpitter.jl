@@ -62,10 +62,7 @@ function generate_package(spec::PackageSpec, target_dir::String)
     authors = join(("\"$(escape_string(a))\"" for a in spec.authors), ", ")
 
     open(joinpath(target_dir, "Project.toml"), "w") do io
-        print(
-            io,
-            render(project_tpl, name = spec.name, uuid = uuid, authors = authors),
-        )
+        print(io, render(project_tpl, name = spec.name, uuid = uuid, authors = authors))
     end
 
     # 3. Generate main entry point

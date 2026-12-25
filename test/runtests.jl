@@ -27,9 +27,13 @@ using TOML
     @test contains(project_content, "Author One")
 
     @testset "Generated Project.toml is valid TOML" begin
-        for authors in (["Alice <alice@example.org>", "Bob"], ["Quote \"Q\" Name"], String[])
+        cases = [["Alice <alice@example.org>", "Bob"], ["Quote \"Q\" Name"], String[]]
+        for authors in cases
             dir = mktempdir()
-            generate_package(PackageSpec("TomlPkg", "TOML check", authors, :minimal, false), dir)
+            generate_package(
+                PackageSpec("TomlPkg", "TOML check", authors, :minimal, false),
+                dir,
+            )
             project = TOML.parsefile(joinpath(dir, "Project.toml"))
             @test project["name"] == "TomlPkg"
             @test project["authors"] == authors
