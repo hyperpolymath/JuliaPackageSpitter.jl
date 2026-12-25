@@ -7,3 +7,11 @@ Changelog], and this project adheres to
 https://semver.org/spec/v2.0.0.html[Semantic Versioning].
 
 === [Unreleased]
+
+=== [0.1.1]
+
+==== Fixed
+
+* `generate_package` wrote an invalid `Project.toml` for two or more authors,
+  and HTML-escaped the angle brackets around an address.
+* The generated `Project.toml` has a compat bound for `Dates`.

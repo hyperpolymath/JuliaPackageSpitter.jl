@@ -1,7 +1,7 @@
 {{! SPDX-License-Identifier: MPL-2.0 }}
 name = "{{name}}"
 uuid = "{{uuid}}"
-authors = [{{#authors}}"{{.}}"{{/authors}}]
+authors = [{{{authors}}}]
 version = "0.1.0"
 
 [deps]
@@ -9,3 +9,4 @@ Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 
 [compat]
 julia = "1.10"
+Dates = "1"

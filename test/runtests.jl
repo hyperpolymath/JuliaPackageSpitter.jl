@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 using JuliaPackageSpitter
 using Test
+using TOML
 
 @testset "JuliaPackageSpitter.jl" begin
     # Test scaffolding a dummy package
@@ -24,6 +25,22 @@ using Test
     project_content = read(joinpath(tmp_dir, "Project.toml"), String)
     @test contains(project_content, "name = \"TestSpit\"")
     @test contains(project_content, "Author One")
+
+    @testset "Generated Project.toml is valid TOML" begin
+        cases = [["Alice <alice@example.org>", "Bob"], ["Quote \"Q\" Name"], String[]]
+        for authors in cases
+            dir = mktempdir()
+            generate_package(
+                PackageSpec("TomlPkg", "TOML check", authors, :minimal, false),
+                dir,
+            )
+            project = TOML.parsefile(joinpath(dir, "Project.toml"))
+            @test project["name"] == "TomlPkg"
+            @test project["authors"] == authors
+            # Every dependency needs a compat bound
+            @test issubset(keys(project["deps"]), keys(project["compat"]))
+        end
+    end
 
     @testset "PackageSpec Field Validation" begin
         # Verify all fields are stored correctly
