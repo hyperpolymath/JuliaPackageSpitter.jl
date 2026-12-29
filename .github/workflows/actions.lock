@@ -52,6 +52,8 @@ workflows:
         - 'softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3'
     '.github/workflows/scorecard.yml':
         - 'metadatastician/standards@22e060bb239875c1180f08ca9fd9cc361b9ebc41'
+    '.github/workflows/secret-scanner.yml':
+        - 'hyperpolymath/proven-cicd-and-workflows@ccc291461f2a0eecc96112c186a6bcab8720341e'
     '.github/workflows/security_audit.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687'
@@ -153,6 +155,13 @@ dependencies:
         commit: 'sha1-410488f2bc3d8b2539ddf19834b6e1bea9b16ec2'
         owner_id: 6759885
         repo_id: 1275650185
+    'hyperpolymath/proven-cicd-and-workflows@ccc291461f2a0eecc96112c186a6bcab8720341e':
+        ref: 'ccc291461f2a0eecc96112c186a6bcab8720341e'
+        commit: 'sha1-ccc291461f2a0eecc96112c186a6bcab8720341e'
+        owner_id: 6759885
+        repo_id: 1326697643
+        uses:
+            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
     'hyperpolymath/smtp-notify-action@e384daf6167a7a7567642d6a62060106244d2413':
         ref: 'v0.5.1'
         commit: 'sha1-e384daf6167a7a7567642d6a62060106244d2413'
